@@ -37,8 +37,8 @@ Read [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [resear
 
 - [x] Public repository and project charter prepared
 - [ ] Review and approve the initial project documentation
-- [ ] Choose an open-source license before publishing reusable implementation code
-- [ ] Configure GitHub private vulnerability reporting, branch protection, and security features
+- [x] License selected: Apache-2.0 for code, CC BY 4.0 for documentation
+- [ ] Configure GitHub private vulnerability reporting, branch protection, and security features ([checklist](docs/GITHUB_SETTINGS_CHECKLIST.md))
 - [ ] Complete first authorized AI Harness threat model
 - [ ] Add a reproducible defensive regression test suite
 - [ ] Publish a reviewed, non-sensitive research report
@@ -51,6 +51,9 @@ English is the default for publicly shared technical documentation. Finnish summ
 
 DigiVeli Security Lab is an independent project. References to OpenAI Daybreak, OWASP, CISA, ENISA, or other organizations do not imply sponsorship, approval, membership, or affiliation.
 
-## License status
+## License
 
-**No license has been selected yet.** Public availability of these files does not grant permission to reuse or redistribute them. A license decision will be made before accepting external code contributions or publishing reusable software.
+- Code, scripts, workflows, schemas, and test fixtures: [Apache License 2.0](LICENSE)
+- Documentation: [CC BY 4.0](LICENSE-DOCS.md)
+
+The licenses do not grant trademark rights or imply endorsement.

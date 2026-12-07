@@ -8,7 +8,8 @@ This is a proposal, not a record of completed security validation.
 - [ ] Review and commit foundation documents
 - [ ] Confirm security contact method and enable private vulnerability reporting
 - [ ] Protect default branch and enable appropriate dependency alerts
-- [ ] Select an explicit license before publishing reusable code
+- [x] License selected: Apache-2.0 (code), CC BY 4.0 (docs)
+- [ ] Apply GitHub settings from [the checklist](GITHUB_SETTINGS_CHECKLIST.md)
 
 ## F1 — AI Harness threat model
 

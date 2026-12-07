@@ -14,8 +14,12 @@ ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = {
     '.github/workflows/security-baseline.yml',
     'scripts/security_baseline.py',
+    'LICENSE',
+    'LICENSE-DOCS.md',
     'README.md',
     'SECURITY.md',
+    '.github/CODEOWNERS',
+    '.github/dependabot.yml',
     'CONTRIBUTING.md',
     'docs/SCOPE_AND_AUTHORIZATION.md',
     'research/ai-harness-boundaries/PLAN.md',

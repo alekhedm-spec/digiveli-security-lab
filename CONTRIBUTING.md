@@ -14,7 +14,7 @@ Thank you for helping improve defensive cybersecurity and secure software engine
 
 For research claims, distinguish **hypothesis**, **reproduced observation**, **validated fix**, and **independent verification**. Include enough method and environment information to permit authorized reproduction. Prefer local fixtures and synthetic data.
 
-For code submissions (after a license is approved): explain the defensive intent, describe potential misuse, provide tests and safe defaults, and keep permissions minimal.
+For code submissions: explain the defensive intent, describe potential misuse, provide tests and safe defaults, and keep permissions minimal.
 
 ## Pull request checklist
 
@@ -27,4 +27,4 @@ For code submissions (after a license is approved): explain the defensive intent
 
 ## Licensing
 
-An open-source license is **not yet selected**. Do not submit reusable source code intended for redistribution until project ownership and licensing terms are clarified.
+Code contributions are accepted under the [Apache License 2.0](LICENSE) and documentation contributions under [CC BY 4.0](LICENSE-DOCS.md) (inbound = outbound, see Apache-2.0 section 5). Submit only work you have the right to license on these terms.
