@@ -37,14 +37,29 @@ class SchemaError(Exception):
     """The schema itself uses something this validator does not support."""
 
 
-def check(value: Any, schema: dict, path: str, errors: list[str]) -> None:
+def check_schema(schema: Any, path: str = '#') -> None:
+    """Walk the whole schema once, independent of any data, and fail closed."""
+    if not isinstance(schema, dict):
+        raise SchemaError(f'schema node at {path} is not an object')
     unknown = set(schema) - SUPPORTED
     if unknown:
         raise SchemaError(f'unsupported schema keywords at {path}: {sorted(unknown)}')
+    if 'type' in schema and schema['type'] not in TYPES:
+        raise SchemaError(f'unsupported type {schema["type"]!r} at {path}')
+    if 'format' in schema and schema['format'] != 'date':
+        raise SchemaError(f'unsupported format {schema["format"]!r} at {path}')
+    if 'additionalProperties' in schema and not isinstance(schema['additionalProperties'], bool):
+        raise SchemaError(f'additionalProperties must be boolean at {path}')
+    for key, sub in schema.get('properties', {}).items():
+        check_schema(sub, f'{path}/properties/{key}')
+    if 'items' in schema:
+        check_schema(schema['items'], f'{path}/items')
+
+
+def check(value: Any, schema: dict, path: str, errors: list[str]) -> None:
+    """Validate value against a schema already accepted by check_schema()."""
     expected = schema.get('type')
     if expected:
-        if expected not in TYPES:
-            raise SchemaError(f'unsupported type {expected!r} at {path}')
         if not isinstance(value, TYPES[expected]):
             errors.append(f'{path}: expected {expected}')
             return
@@ -65,8 +80,6 @@ def check(value: Any, schema: dict, path: str, errors: list[str]) -> None:
                     raise ValueError
             except ValueError:
                 errors.append(f'{path}: not a YYYY-MM-DD date')
-        elif fmt is not None:
-            raise SchemaError(f'unsupported format {fmt!r} at {path}')
     if isinstance(value, list):
         if len(value) < schema.get('minItems', 0):
             errors.append(f'{path}: fewer than {schema["minItems"]} items')
@@ -118,6 +131,7 @@ def registry_rules(entry: dict, file: Path, today: dt.date) -> list[str]:
 
 def validate(registry: Path, schema_path: Path, today: dt.date) -> tuple[int, list[str]]:
     schema = json.loads(schema_path.read_text(encoding='utf-8'))
+    check_schema(schema)
     failures: list[str] = []
     files = sorted(registry.glob('*.json'))
     seen: dict[str, str] = {}

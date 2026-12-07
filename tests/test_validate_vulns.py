@@ -153,7 +153,23 @@ class RegistryTest(unittest.TestCase):
     # --- fail-closed schema handling ---
     def test_unsupported_schema_keyword_fails_closed(self) -> None:
         with self.assertRaises(vv.SchemaError):
-            vv.check(1, {'type': 'string', 'minimum': 1}, '$', [])
+            vv.check_schema({'type': 'string', 'minimum': 1})
+
+    def test_unsupported_keyword_in_optional_property_fails_on_empty_registry(self) -> None:
+        schema = json.loads(vv.DEFAULT_SCHEMA.read_text(encoding='utf-8'))
+        schema['properties']['cvss']['allOf'] = [{}]
+        schema_path = self.registry.parent / f'{self.registry.name}-schema.json'
+        schema_path.write_text(json.dumps(schema), encoding='utf-8')
+        try:
+            with self.assertRaises(vv.SchemaError):
+                vv.validate(self.registry, schema_path, TODAY)
+            self.assertEqual(vv.main(['--registry', str(self.registry),
+                                      '--schema', str(schema_path)]), 2)
+        finally:
+            schema_path.unlink()
+
+    def test_shipped_schema_is_supported(self) -> None:
+        vv.check_schema(json.loads(vv.DEFAULT_SCHEMA.read_text(encoding='utf-8')))
 
     def test_cli_exit_codes(self) -> None:
         self.assertEqual(vv.main(['--registry', str(self.registry), '--today', '2026-12-07']), 0)
