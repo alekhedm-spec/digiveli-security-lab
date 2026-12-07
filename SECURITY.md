@@ -30,4 +30,4 @@ Research notes or unconfirmed findings must not be presented as verified vulnera
 
 ## GitHub configuration needed
 
-Repository maintainers should review **Settings → Code security and analysis / Advanced Security** (names may vary), enable **Private vulnerability reporting**, configure dependency alerts as applicable, and protect the default branch. These settings are not automatically enabled by this document.
+The required repository settings (private vulnerability reporting, secret scanning, Dependabot, branch ruleset, Actions permissions) are tracked in [docs/GITHUB_SETTINGS_CHECKLIST.md](docs/GITHUB_SETTINGS_CHECKLIST.md). These settings are not automatically enabled by this document.
