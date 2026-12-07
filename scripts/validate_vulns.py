@@ -133,10 +133,14 @@ def validate(registry: Path, schema_path: Path, today: dt.date) -> tuple[int, li
     schema = json.loads(schema_path.read_text(encoding='utf-8'))
     check_schema(schema)
     failures: list[str] = []
-    files = sorted(registry.glob('*.json'))
+    files = sorted(p for p in registry.glob('*.json') if p.is_file() and not p.is_symlink())
     seen: dict[str, str] = {}
-    for other in sorted(p for p in registry.iterdir() if p.is_file()):
-        if other.suffix != '.json' and other.name != 'README.md':
+    # The registry is flat: anything that is not a regular top-level file
+    # (subdirectories, symlinks) would bypass validation, so reject it.
+    for other in sorted(registry.iterdir()):
+        if other.is_symlink() or not other.is_file():
+            failures.append(f'{other.name}: unexpected non-file entry in registry')
+        elif other.suffix != '.json' and other.name != 'README.md':
             failures.append(f'{other.name}: unexpected file in registry')
     for file in files:
         try:

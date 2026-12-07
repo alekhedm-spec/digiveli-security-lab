@@ -99,6 +99,21 @@ class RegistryTest(unittest.TestCase):
         (self.registry / 'notes.txt').write_text('x\n', encoding='utf-8')
         self.assertFails('unexpected file in registry')
 
+    def test_subdirectory_rejected(self) -> None:
+        sub = self.registry / '2026'
+        sub.mkdir()
+        (sub / 'DVSL-2026-0001.json').write_text('{"status": "open"}', encoding='utf-8')
+        self.assertFails('2026: unexpected non-file entry in registry')
+
+    def test_symlink_rejected(self) -> None:
+        target = self.registry.parent / f'{self.registry.name}-outside.json'
+        target.write_text(json.dumps(VALID), encoding='utf-8')
+        try:
+            (self.registry / 'DVSL-2026-0001.json').symlink_to(target)
+            self.assertFails('DVSL-2026-0001.json: unexpected non-file entry')
+        finally:
+            target.unlink()
+
     # --- structural ---
     def test_missing_required_field(self) -> None:
         self.write(self.variant(authorization=None))
