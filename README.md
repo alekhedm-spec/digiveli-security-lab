@@ -21,6 +21,8 @@ Make software and AI-enabled systems safer by publishing reproducible defensive 
 
 **AI Harness Security Boundary Validation** — establish a threat model and test plan for agent-to-tool boundaries, workspace isolation, process containment, secret exposure, and provenance. This project does not currently claim verified vulnerabilities or test outcomes.
 
+Resolved or already-public issues in our own projects are tracked in the [vulnerability registry](vulns/README.md).
+
 See [research plan](research/ai-harness-boundaries/PLAN.md), [scope and authorization](docs/SCOPE_AND_AUTHORIZATION.md), and [roadmap](docs/ROADMAP.md).
 
 ## Working principles

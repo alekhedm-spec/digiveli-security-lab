@@ -11,6 +11,11 @@ This is a proposal, not a record of completed security validation.
 - [x] License selected: Apache-2.0 (code), CC BY 4.0 (docs)
 - [ ] Apply GitHub settings from [the checklist](GITHUB_SETTINGS_CHECKLIST.md)
 
+## F0.5 — Vulnerability registry
+
+- [x] Public registry for resolved/disclosed issues with schema, validator, and CI gate ([vulns/](../vulns/README.md))
+- [ ] First real entry, only after private handling and disclosure decision
+
 ## F1 — AI Harness threat model
 
 - [ ] Inventory assets, entry points, data flows, trust boundaries, and agent permissions
