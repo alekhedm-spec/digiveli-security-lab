@@ -26,3 +26,7 @@ jobs:
           persist-credentials: false
       - name: Validate repository hygiene
         run: python3 scripts/security_baseline.py
+      - name: Validate vulnerability registry
+        run: python3 scripts/validate_vulns.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v

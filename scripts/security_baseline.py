@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = {
     '.github/workflows/security-baseline.yml',
     'scripts/security_baseline.py',
+    'scripts/validate_vulns.py',
+    'schemas/vuln-entry.schema.json',
+    'vulns/README.md',
     'LICENSE',
     'LICENSE-DOCS.md',
     'README.md',

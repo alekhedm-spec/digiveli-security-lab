@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alekhedm-spec/digiveli-security-lab/schemas/vuln-entry.schema.json",
+  "title": "DigiVeli Security Lab vulnerability registry entry",
+  "description": "Public registry entry. Only resolved or already-public issues are allowed; never record unpatched details here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "status", "severity", "summary", "authorization", "affected", "dates"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "id": {"type": "string", "pattern": "^DVSL-[0-9]{4}-[0-9]{4}$"},
+    "title": {"type": "string", "minLength": 5, "maxLength": 120},
+    "status": {
+      "type": "string",
+      "enum": ["fixed", "mitigated", "accepted-risk", "disclosed", "not-affected"]
+    },
+    "severity": {"type": "string", "enum": ["critical", "high", "medium", "low", "info"]},
+    "summary": {"type": "string", "minLength": 20, "maxLength": 2000},
+    "authorization": {"type": "string", "enum": ["own-project", "written-permission"]},
+    "cvss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "vector"],
+      "properties": {
+        "version": {"type": "string", "enum": ["3.1", "4.0"]},
+        "vector": {"type": "string", "pattern": "^CVSS:(3\\.1|4\\.0)/[A-Za-z:/]+$"}
+      }
+    },
+    "cwe": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^CWE-[0-9]{1,5}$"}
+    },
+    "aliases": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^(CVE-[0-9]{4}-[0-9]{4,}|GHSA(-[23456789cfghjmpqrvwx]{4}){3})$"}
+    },
+    "affected": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["project", "versions"],
+        "properties": {
+          "project": {"type": "string", "minLength": 1},
+          "component": {"type": "string", "minLength": 1},
+          "versions": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "fixed_in": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "references": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^https://[^\\s]+$"}
+    },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reported", "published"],
+      "properties": {
+        "reported": {"type": "string", "format": "date"},
+        "fixed": {"type": "string", "format": "date"},
+        "published": {"type": "string", "format": "date"}
+      }
+    }
+  }
+}
