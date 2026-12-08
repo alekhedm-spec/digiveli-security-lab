@@ -24,7 +24,7 @@ This is a proposal, not a record of completed security validation.
 
 ## F2 — Defensive validation
 
-- [ ] Build local, isolated test fixtures with synthetic secrets
+- [x] Build local, isolated test fixtures with synthetic secrets ([reference kit](../research/ai-harness-boundaries/reference/README.md))
 - [ ] Record expected/observed outcomes and environment details
 - [ ] Fix reproducible failures and add regression coverage
 - [ ] Review results independently where feasible

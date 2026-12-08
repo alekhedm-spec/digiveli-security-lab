@@ -1,6 +1,6 @@
 # AI Harness Security Boundary Validation — Research Plan
 
-**Status:** Proposed; no execution or findings claimed.
+**Status:** In progress. Generic synthetic regression tests for AH-002 to AH-006 are in the [reference kit](reference/README.md). No findings about any specific system are published here.
 **Objective:** Validate that AI-assisted workflows respect explicitly authorized tool, workspace, process, and evidence boundaries.
 
 ## Initial system model
@@ -28,6 +28,12 @@ The actual implementation, scope, and controls must be verified from the specifi
 4. Execute one bounded test at a time; collect sanitized observations.
 5. Separate expected behavior, actual result, environmental errors, and limitations.
 6. Privately coordinate genuine unpatched findings; publish only reviewed defensive outcomes.
+
+## Generic regression tests
+
+The [reference kit](reference/README.md) implements one generic control per
+hypothesis AH-002 to AH-006 with synthetic tests that run in CI. AH-001 needs a
+model-specific harness and is not covered by the generic kit.
 
 ## Completion evidence
 
